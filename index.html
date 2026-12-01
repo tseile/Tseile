@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tseile | AI agents for modern teams</title>
+<meta name="description" content="Tseile builds focused AI agents for modern teams: Forge for GitHub, Scribe for meetings and Sentinel for pull request review.">
+<meta property="og:title" content="Tseile | AI agents for modern teams">
+<meta property="og:description" content="Tseile builds focused AI agents for modern teams: Forge for GitHub, Scribe for meetings and Sentinel for pull request review.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0f0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0f0d'/%3E%3Cpath d='M9 10l7 6-7 6' stroke='%233dffa2' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap">
+<style>
+body{margin:0}a{text-decoration:none}html{scroll-behavior:smooth}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes line{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes tick{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+.up{animation:up .7s both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+.ln{opacity:0;animation:line .4s forwards}
+.cur{display:inline-block;width:9px;height:17px;background:#3dffa2;animation:blink 1s steps(1) infinite;vertical-align:middle}
+.nav a{position:relative;transition:color .2s}
+.nav a:after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:#3dffa2;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav a:hover{color:#3dffa2!important}.nav a:hover:after{transform:scaleX(1)}
+.btn{transition:transform .2s,box-shadow .2s,border-color .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(61,255,162,.28)}.btn:active{transform:scale(.97)}
+.btn:focus-visible,.card:focus-visible,.mi:focus-visible{outline:2px solid #3dffa2;outline-offset:3px}
+.card{transition:transform .3s,border-color .3s,box-shadow .3s;cursor:pointer}
+.card:hover{transform:perspective(900px) translateY(-6px) rotateX(2.5deg);border-color:#3dffa2!important;box-shadow:0 14px 40px rgba(61,255,162,.12)}
+.arr{display:inline-block;transition:transform .25s}.card:hover .arr,.mi:hover .arr{transform:translateX(6px)}
+.mi{transition:padding-left .25s,background .25s;cursor:pointer}.mi:hover{padding-left:22px!important;background:#16231d!important}
+.step{transition:border-color .3s,transform .3s}.step:hover{border-color:#3dffa2!important;transform:translateY(-3px)}
+.inp{transition:border-color .2s,box-shadow .2s}.inp:focus{outline:none;border-color:#3dffa2!important;box-shadow:0 0 0 3px rgba(61,255,162,.18)}
+.tk{stroke-dasharray:30;animation:tick .6s .2s both}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+@keyframes pan{to{background-position:48px 48px}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(18px,-28px)}}
+@keyframes slot{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-25%)}66%,94%{transform:translateY(-50%)}100%{transform:translateY(-75%)}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes fill{to{width:100%}}
+@keyframes scan{from{top:0}to{top:100%}}
+@keyframes prog{to{transform:scaleX(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes glowpulse{0%,100%{box-shadow:0 0 0 0 rgba(61,255,162,.35)}50%{box-shadow:0 0 0 10px rgba(61,255,162,0)}}
+.gridbg{background-image:linear-gradient(#1d2b25 1px,transparent 1px),linear-gradient(90deg,#1d2b25 1px,transparent 1px);background-size:48px 48px;animation:pan 6s linear infinite;opacity:.6;-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 35%,#000 15%,transparent 72%)}
+.orb{position:absolute;border-radius:50%;background:#3dffa2;opacity:.5;animation:float 7s ease-in-out infinite;pointer-events:none}
+.slot{display:inline-block;height:1.1em;line-height:1.1em;overflow:hidden;vertical-align:bottom;color:#3dffa2}
+.slotin{display:block;animation:slot 9s cubic-bezier(.7,0,.2,1) infinite}
+.slotin span{display:block;height:1.1em}
+.mq:hover .mqin{animation-play-state:paused}
+.bar{height:100%;width:0;background:#3dffa2;animation:fill 1s 1.9s forwards}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:rgba(61,255,162,.35);animation:scan 4s linear infinite;pointer-events:none}
+.sp{position:fixed;top:0;left:0;right:0;height:3px;background:#3dffa2;transform-origin:left;transform:scaleX(0);z-index:30}
+.card{position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(61,255,162,.16),transparent);transform:skewX(-20deg);transition:left .8s;pointer-events:none}
+.card:hover:before{left:140%}
+.step{position:relative}
+.step:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:#3dffa2;transform-origin:left}
+.pulse{animation:glowpulse 2.4s infinite}
+.mdrop button:nth-of-type(1){animation-delay:.08s}.mdrop button:nth-of-type(2){animation-delay:.14s}.mdrop button:nth-of-type(3){animation-delay:.2s}.mdrop button:nth-of-type(4){animation-delay:.26s}
+@supports (animation-timeline:view()){.sp{animation:prog linear both;animation-timeline:scroll()}.step:before{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 45%}}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes menuOut{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(-8px) scale(.96);filter:blur(8px)}}
+@keyframes itemIn{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes backIn{from{opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}to{opacity:1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+@keyframes backOut{from{opacity:1;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}to{opacity:0;-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+@keyframes dlgIn{from{opacity:0;transform:translateY(32px) scale(.9);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes dlgOut{from{opacity:1;transform:none;filter:blur(0)}to{opacity:0;transform:translateY(16px) scale(.96);filter:blur(8px)}}
+.mdrop{transform-origin:calc(100% - 36px) 0;will-change:transform,opacity,filter;animation:menuIn .5s cubic-bezier(.2,1.1,.3,1) both}
+.mdrop.out{animation:menuOut .24s cubic-bezier(.4,0,.8,.4) both}
+.mdrop button{animation:itemIn .55s cubic-bezier(.32,.72,0,1) both}
+.mdrop.out button{animation:none}
+.ov{animation:backIn .5s cubic-bezier(.32,.72,0,1) both}
+.ov.out{animation:backOut .26s ease-in both}
+.dlg{transform-origin:50% 60%;will-change:transform,opacity,filter;animation:dlgIn .6s cubic-bezier(.32,.72,0,1) both}
+.dlg.out{animation:dlgOut .24s cubic-bezier(.4,0,.8,.4) both}
+.mi{transition:padding-left .4s cubic-bezier(.32,.72,0,1),background .3s cubic-bezier(.32,.72,0,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln{opacity:1}.bar{width:100%}.step:before{transform:none}}
+
+[hidden]{display:none!important}body{background:#0a0f0d}
+</style>
+</head>
+<body>
+<div style="min-height:900px;background:#0a0f0d;color:#d7efe3;font-family:Inter,sans-serif;box-sizing:border-box;position:relative">
+<div class="sp"></div>
+<div style="max-width:1240px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;border-bottom:1px solid #1d2b25;position:relative">
+<div style="font-family:JetBrains Mono,monospace;font-size:18px;color:#3dffa2">&gt; tseile_</div>
+<div class="nav" style="display:flex;gap:28px;flex-wrap:wrap;font-family:JetBrains Mono,monospace;font-size:14px"><a href="#products" style="color:#9bb8aa">products</a><a href="#how" style="color:#9bb8aa">how it works</a><a href="#about" style="color:#9bb8aa">about</a><a href="#contact" style="color:#9bb8aa">contact</a></div>
+<button class="btn pulse" id="menubtn" onclick="toggleMenu()" aria-expanded="false" style="background:transparent;border:1px solid #2a3d34;color:#d7efe3;font-family:JetBrains Mono,monospace;font-size:14px;padding:10px 18px;border-radius:8px">menu</button>
+<button id="menubd" hidden onclick="closeAll()" aria-label="Close menu" style="position:fixed;inset:0;background:transparent;border:0;cursor:default;z-index:5"></button>
+<div id="menu" class="mdrop" hidden style="position:absolute;right:32px;top:76px;width:340px;max-width:calc(100% - 64px);background:#0f1713;border:1px solid #2a3d34;border-radius:14px;overflow:hidden;z-index:6;box-shadow:0 24px 60px rgba(0,0,0,.5)"><div style="padding:14px 22px;font-family:JetBrains Mono,monospace;font-size:12px;color:#9bb8aa;border-bottom:1px solid #1d2b25">// products</div><button id="demobtn" class="mi" onclick="openDemo()" style="display:block;width:100%;text-align:left;background:#3dffa2;border:0;color:#0a0f0d;padding:16px 22px;font-family:JetBrains Mono,monospace;font-weight:700;font-size:14px;cursor:pointer">$ request demo</button></div>
+</div>
+
+<div id="hero" style="position:relative;overflow:hidden">
+<div class="gridbg" style="position:absolute;inset:0;pointer-events:none"></div>
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--gx,720px) var(--gy,220px),rgba(61,255,162,.14),transparent 62%)"></div>
+<span class="orb" style="width:8px;height:8px;left:8%;top:22%"></span><span class="orb" style="width:6px;height:6px;left:46%;top:12%;animation-delay:-3s"></span><span class="orb" style="width:10px;height:10px;left:90%;top:60%;animation-delay:-5s"></span>
+<div style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:80px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center">
+<div><div class="up" style="font-family:JetBrains Mono,monospace;font-size:14px;color:#3dffa2;margin-bottom:20px">// ai agents for modern teams</div>
+<h1 class="up d1" style="margin:0 0 22px;font-size:clamp(40px,5.5vw,68px);line-height:1.05;letter-spacing:-0.03em">Agents that automate <span class="slot"><span class="slotin"><span>GitHub</span><span>meetings</span><span>reviews</span><span>GitHub</span></span></span></h1>
+<p class="up d2" style="margin:0 0 32px;font-size:19px;line-height:1.55;color:#9bb8aa;max-width:520px">Three focused AI agents that write your code, record your meetings and review your pull requests, so your team can focus on what matters.</p>
+<div class="up d3" style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#products" style="background:#3dffa2;color:#0a0f0d;font-family:JetBrains Mono,monospace;font-weight:700;padding:16px 26px;border-radius:8px">$ explore products</a><button class="btn" onclick="openDemo()" style="background:transparent;border:1px solid #2a3d34;color:#d7efe3;font-family:JetBrains Mono,monospace;font-size:16px;padding:16px 26px;border-radius:8px">request demo</button></div></div>
+<div class="up d2" style="background:#0f1713;border:1px solid #1d2b25;border-radius:14px;padding:24px;font-family:JetBrains Mono,monospace;font-size:15px;line-height:1.9;min-height:260px;position:relative;overflow:hidden"><div class="scan"></div>
+<div style="color:#9bb8aa">terminal</div>
+<div class="ln" style="animation-delay:.5s"><span style="color:#3dffa2">$</span> forge "build login page"</div>
+<div class="ln" style="animation-delay:1.1s;color:#9bb8aa">reading repo...</div>
+<div class="ln" style="animation-delay:1.7s;color:#9bb8aa">creating pages...</div>
+<div class="ln" style="animation-delay:1.9s"><div style="height:4px;background:#1d2b25;border-radius:4px;overflow:hidden;width:70%;margin:10px 0"><div class="bar"></div></div></div>
+<div class="ln" style="animation-delay:2.9s;color:#3dffa2">done. pull request opened.</div>
+<div class="ln" style="animation-delay:3.4s;margin-top:14px"><span style="color:#3dffa2">$</span> scribe join --link zoom</div>
+<div class="ln" style="animation-delay:4s;color:#9bb8aa">listening...</div>
+<div class="ln" style="animation-delay:4.6s;color:#3dffa2">minutes saved. tickets created.</div>
+<div class="ln" style="animation-delay:5.2s;margin-top:14px"><span style="color:#3dffa2">$</span> sentinel review --pr latest</div>
+<div class="ln" style="animation-delay:5.8s;color:#9bb8aa">checking bugs and security...</div>
+<div class="ln" style="animation-delay:6.4s;color:#3dffa2">review posted. <span class="cur"></span></div></div></div></div>
+<div class="mq" style="border-top:1px solid #1d2b25;border-bottom:1px solid #1d2b25;overflow:hidden;padding:18px 0;white-space:nowrap;font-family:JetBrains Mono,monospace;font-size:15px;color:#9bb8aa"><div class="mqin" style="display:inline-flex;gap:40px;animation:marq 30s linear infinite;padding-left:40px"><span>pull requests</span><span style="color:#3dffa2">/</span><span>meeting minutes</span><span style="color:#3dffa2">/</span><span>action items</span><span style="color:#3dffa2">/</span><span>code review</span><span style="color:#3dffa2">/</span><span>tickets</span><span style="color:#3dffa2">/</span><span>security checks</span><span style="color:#3dffa2">/</span><span>takeaways</span><span style="color:#3dffa2">/</span><span>browser agents</span><span style="color:#3dffa2">/</span><span>pull requests</span><span style="color:#3dffa2">/</span><span>meeting minutes</span><span style="color:#3dffa2">/</span><span>action items</span><span style="color:#3dffa2">/</span><span>code review</span><span style="color:#3dffa2">/</span><span>tickets</span><span style="color:#3dffa2">/</span><span>security checks</span><span style="color:#3dffa2">/</span><span>takeaways</span><span style="color:#3dffa2">/</span><span>browser agents</span><span style="color:#3dffa2">/</span></div></div>
+
+<div id="products" class="rv" style="max-width:1240px;margin:0 auto;padding:40px 32px 24px"><div style="font-family:JetBrains Mono,monospace;font-size:14px;color:#3dffa2">// products</div><h2 style="margin:10px 0 32px;font-size:clamp(30px,4vw,44px);letter-spacing:-0.02em">Three agents. One team.</h2>
+<div id="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px">
+
+</div></div>
+
+<div id="how" class="rv" style="max-width:1240px;margin:0 auto;padding:64px 32px 24px"><div style="font-family:JetBrains Mono,monospace;font-size:14px;color:#3dffa2">// how it works</div><h2 style="margin:10px 0 32px;font-size:clamp(30px,4vw,44px);letter-spacing:-0.02em">From idea to done in three steps.</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
+<div class="step" style="border-top:1px solid #1d2b25;padding-top:20px"><div style="font-family:JetBrains Mono,monospace;color:#3dffa2;font-size:14px">01</div><h3 style="margin:10px 0 8px;font-size:22px">Connect</h3><p style="margin:0;color:#9bb8aa;line-height:1.55">Install the extension or paste a meeting link.</p></div>
+<div class="step" style="border-top:1px solid #1d2b25;padding-top:20px"><div style="font-family:JetBrains Mono,monospace;color:#3dffa2;font-size:14px">02</div><h3 style="margin:10px 0 8px;font-size:22px">Describe</h3><p style="margin:0;color:#9bb8aa;line-height:1.55">Tell the agent what you need in plain language.</p></div>
+<div class="step" style="border-top:1px solid #1d2b25;padding-top:20px"><div style="font-family:JetBrains Mono,monospace;color:#3dffa2;font-size:14px">03</div><h3 style="margin:10px 0 8px;font-size:22px">Review</h3><p style="margin:0;color:#9bb8aa;line-height:1.55">Get the result, check it, and ship.</p></div>
+</div></div>
+
+<div id="about" class="rv" style="max-width:1240px;margin:0 auto;padding:64px 32px 24px"><div style="font-family:JetBrains Mono,monospace;font-size:14px;color:#3dffa2">// about tseile</div><h2 style="margin:10px 0 20px;font-size:clamp(30px,4vw,44px);letter-spacing:-0.02em">Small team. Sharp tools.</h2><p style="margin:0;max-width:760px;color:#9bb8aa;font-size:19px;line-height:1.65">Tseile builds focused AI agents for modern teams. Forge writes and ships code on GitHub, Scribe turns meetings into minutes and tickets, and Sentinel reviews every pull request. Each tool does one job well, and together they cut the busywork out of software delivery.</p></div>
+<div id="contact" class="rv" style="max-width:1240px;margin:0 auto;padding:64px 32px"><div style="background:#0f1713;border:1px solid #1d2b25;border-radius:18px;padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center"><div><h2 style="margin:0 0 10px;font-size:clamp(28px,4vw,40px);letter-spacing:-0.02em">Get early access.</h2><p style="margin:0;color:#9bb8aa;font-size:18px">Tell us what you want automated and we will set you up.</p></div><button class="btn" onclick="openDemo()" style="background:#3dffa2;color:#0a0f0d;border:0;font-family:JetBrains Mono,monospace;font-size:16px;font-weight:700;padding:16px 28px;border-radius:8px">$ join waitlist</button></div></div>
+<div style="max-width:1240px;margin:0 auto;padding:24px 32px 48px;border-top:1px solid #1d2b25;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-family:JetBrains Mono,monospace;font-size:13px;color:#9bb8aa"><span>&gt; tseile_</span><span>© 2026 Tseile. All rights reserved.</span></div>
+
+
+<div id="pov" hidden class="ov" style="position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,8,7,.62)"><button onclick="closeAll()" aria-label="Close popup" style="position:absolute;inset:0;background:transparent;border:0;cursor:default"></button>
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ptitle" style="position:relative;background:#0f1713;border:1px solid #2a3d34;border-radius:18px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.6);max-width:100%;width:520px"><button class="btn" onclick="closeAll()" aria-label="Close" style="position:absolute;right:16px;top:16px;width:44px;height:44px;background:transparent;border:1px solid #2a3d34;border-radius:10px;color:#d7efe3;font-size:18px">&times;</button>
+<div id="ptag" style="font-family:JetBrains Mono,monospace;font-size:14px;color:#3dffa2"></div><h3 id="ptitle" style="margin:10px 0 12px;font-size:32px;letter-spacing:-0.02em"></h3><p id="pdesc" style="margin:0 0 22px;color:#9bb8aa;line-height:1.6;font-size:17px"></p><div id="pbul" style="display:grid;gap:12px;margin-bottom:28px"></div>
+<button class="btn" onclick="openDemo()" style="background:#3dffa2;color:#0a0f0d;border:0;font-family:JetBrains Mono,monospace;font-size:15px;font-weight:700;padding:14px 24px;border-radius:8px">$ request demo</button></div></div>
+<div id="dov" hidden class="ov" style="position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,8,7,.62)"><button onclick="closeAll()" aria-label="Close popup" style="position:absolute;inset:0;background:transparent;border:0;cursor:default"></button>
+<div class="dlg" role="dialog" aria-modal="true" aria-label="Get early access" style="position:relative;background:#0f1713;border:1px solid #2a3d34;border-radius:18px;padding:36px;box-shadow:0 30px 80px rgba(0,0,0,.6);max-width:100%;width:460px"><button class="btn" onclick="closeAll()" aria-label="Close" style="position:absolute;right:16px;top:16px;width:44px;height:44px;background:transparent;border:1px solid #2a3d34;border-radius:10px;color:#d7efe3;font-size:18px">&times;</button>
+<div id="dform"><div style="font-family:JetBrains Mono,monospace;font-size:14px;color:#3dffa2">// early access</div><h3 style="margin:10px 0 12px;font-size:30px;letter-spacing:-0.02em">Join the waitlist</h3><p style="margin:0 0 22px;color:#9bb8aa;line-height:1.6">Drop your email and we will reach out with a demo.</p>
+<label for="em" style="display:block;font-family:JetBrains Mono,monospace;font-size:13px;color:#9bb8aa;margin-bottom:8px">email</label><input id="em" class="inp" type="email" placeholder="you@company.com" style="box-sizing:border-box;width:100%;background:#0a0f0d;border:1px solid #2a3d34;border-radius:8px;padding:14px 16px;color:#d7efe3;font-size:16px;font-family:Inter,sans-serif;margin-bottom:18px">
+<button class="btn" onclick="submitForm()" style="width:100%;background:#3dffa2;color:#0a0f0d;border:0;font-family:JetBrains Mono,monospace;font-size:15px;font-weight:700;padding:15px 24px;border-radius:8px">$ join waitlist</button></div>
+<div id="dsent" hidden style="text-align:center;padding:16px 0"><svg width="64" height="64" viewBox="0 0 18 18" aria-hidden="true"><path class="tk" d="M3 9.5l4 4 8-9" stroke="#3dffa2" stroke-width="1.4" fill="none"/></svg><h3 style="margin:16px 0 8px;font-size:28px">Thank you.</h3><p style="margin:0;color:#9bb8aa">Your email app should open with a message to us. Send it and we will be in touch.</p></div>
+</div></div>
+</div>
+<script>
+const CONTACT_EMAIL = 'hello@yourdomain.com';
+const P = [
+    { id: 'git', tag: 'forge', title: 'Forge', short: 'Your AI engineer inside GitHub. Describe a task, Forge builds it.', desc: 'Forge is a browser extension that works directly on github.com. Tell it what you need in plain language and it writes the code, edits files and opens the pull request for you.', bullets: ['Builds features and sites from a prompt', 'Edits files and opens pull requests', 'Runs right inside your browser'] },
+    { id: 'min', tag: 'scribe', title: 'Scribe', short: 'Never take meeting notes again. Scribe listens, writes and follows up.', desc: 'Scribe joins your Zoom or Teams call from a link, writes clear minutes and takeaways, and turns every action item into a ticket with an owner and a deadline.', bullets: ['Writes minutes and takeaways automatically', 'Creates GitHub, Jira or Linear tickets', 'Reminds owners and saves logs locally'] },
+    { id: 'rev', tag: 'sentinel', title: 'Sentinel', short: 'A tireless reviewer that guards every pull request.', desc: 'Connect a repository and Sentinel reviews each pull request for bugs, security risks and style, so your team ships faster with fewer surprises.', bullets: ['Flags bugs and security risks', 'Comments directly on pull requests', 'Follows your own coding rules'] }
+  ];
+const $ = (id) => document.getElementById(id);
+let timer;
+const later = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+$('grid').innerHTML = P.map((p) => '<button class="card" onclick="openProduct(\'' + p.id + '\')" style="text-align:left;background:#0f1713;border:1px solid #1d2b25;border-radius:14px;padding:30px;color:#d7efe3;font-family:Inter,sans-serif;font-size:16px"><span style="display:block;font-family:JetBrains Mono,monospace;color:#3dffa2;font-size:14px">' + p.tag + '</span><span style="display:block;margin:12px 0 10px;font-size:26px;font-weight:700">' + p.title + '</span><span style="display:block;margin:0 0 20px;color:#9bb8aa;line-height:1.55">' + p.short + '</span><span style="display:block;font-family:JetBrains Mono,monospace;font-size:14px;color:#3dffa2">learn more <span class="arr">&rarr;</span></span></button>').join('');
+$('demobtn').insertAdjacentHTML('beforebegin', P.map((p) => '<button class="mi" onclick="openProduct(\'' + p.id + '\')" style="display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #1d2b25;color:#d7efe3;padding:16px 22px;font-family:Inter,sans-serif;cursor:pointer"><span style="display:flex;justify-content:space-between"><span style="font-weight:700;font-size:17px">' + p.title + '</span><span class="arr" style="color:#3dffa2">&rarr;</span></span><span style="display:block;color:#9bb8aa;font-size:14px;margin-top:4px">' + p.short + '</span></button>').join(''));
+const menuIsOpen = () => !$('menu').hidden;
+function openMenu() { $('menu').classList.remove('out'); $('menu').hidden = false; $('menubd').hidden = false; $('menubtn').textContent = 'close'; $('menubtn').setAttribute('aria-expanded', 'true'); }
+function hideMenu() { const m = $('menu'); $('menubtn').textContent = 'menu'; $('menubtn').setAttribute('aria-expanded', 'false'); $('menubd').hidden = true; m.classList.add('out'); setTimeout(() => { m.hidden = true; m.classList.remove('out'); }, 260); }
+function toggleMenu() { if (menuIsOpen() && !$('menu').classList.contains('out')) hideMenu(); else openMenu(); }
+function openOverlay(id) { ['pov', 'dov'].forEach((x) => { if (x !== id) $(x).hidden = true; }); const e = $(id); e.classList.remove('out'); e.querySelector('.dlg').classList.remove('out'); e.hidden = false; if (menuIsOpen()) hideMenu(); }
+function closeModal() { ['pov', 'dov'].forEach((id) => { const e = $(id); if (e.hidden) return; const d = e.querySelector('.dlg'); e.classList.add('out'); d.classList.add('out'); setTimeout(() => { e.hidden = true; e.classList.remove('out'); d.classList.remove('out'); $('dform').hidden = false; $('dsent').hidden = true; }, 260); }); }
+function closeAll() { if (menuIsOpen()) hideMenu(); closeModal(); }
+function openProduct(id) { const p = P.find((x) => x.id === id); $('ptag').textContent = p.tag; $('ptitle').textContent = p.title; $('pdesc').textContent = p.desc; $('pbul').innerHTML = p.bullets.map((b) => '<div style="display:flex;gap:12px;align-items:center;font-size:16px"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path class="tk" d="M3 9.5l4 4 8-9" stroke="#3dffa2" stroke-width="2" fill="none"/></svg>' + b + '</div>').join(''); openOverlay('pov'); }
+function openDemo() { $('dform').hidden = false; $('dsent').hidden = true; openOverlay('dov'); }
+function submitForm() { const em = $('em'); const v = em.value.trim(); if (!v || v.indexOf('@') < 1) { em.focus(); return; } window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Early access request') + '&body=' + encodeURIComponent('Please add me to the waitlist: ' + v); $('dform').hidden = true; $('dsent').hidden = false; }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+const hero = $('hero');
+hero.addEventListener('mousemove', (e) => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--gx', Math.round(e.clientX - r.left) + 'px'); hero.style.setProperty('--gy', Math.round(e.clientY - r.top) + 'px'); });
+</script>
+</body>
+</html>
