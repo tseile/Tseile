@@ -176,6 +176,18 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
 .mprev.on{opacity:1}.mprev .hint{display:none}.mprev .mlab{padding:4px 4px 8px}
 .cl.bad{padding-right:140px}.mprev .bd2{display:none}.mprev .cl.bad{padding-right:132px}.mprev .db{height:138px}
 @media(max-width:700px){.mprev{display:none}}
+
+/* full form + reveal fixes */
+.w{transition:color .45s,text-shadow .45s}.w b{color:var(--g)}.chip .w b{font-weight:700}
+.w.hot{color:#fff;text-shadow:0 0 18px rgba(61,255,162,.75)}.w.hot b{text-shadow:0 0 16px var(--g)}
+.fullform{color:var(--fg)}.fullform .w b{font-weight:800}
+.ac{transition:border-color .3s,box-shadow .3s,translate .5s var(--spring),background .4s}
+.ac.hot{border-color:var(--g);box-shadow:0 0 34px rgba(61,255,162,.28);translate:0 -4px;background:#10201a}
+.ac.hot .al{text-shadow:0 0 32px rgba(61,255,162,.95)}
+.js .rv2.in .stg>*{opacity:1;transform:none}
+.js .stg>*{transition-delay:calc(var(--k,0) * 70ms)}
+.js .stg.done>*{transition-delay:0s!important}
+.stg>*:nth-child(1){--k:1}.stg>*:nth-child(2){--k:2}.stg>*:nth-child(3){--k:3}.stg>*:nth-child(4){--k:4}.stg>*:nth-child(5){--k:5}.stg>*:nth-child(6){--k:6}.stg>*:nth-child(7){--k:7}.stg>*:nth-child(8){--k:8}.stg>*:nth-child(9){--k:9}.stg>*:nth-child(10){--k:10}.stg>*:nth-child(11){--k:11}.stg>*:nth-child(12){--k:12}.stg>*:nth-child(13){--k:13}
 </style>
 </head>
 <body>
@@ -202,7 +214,7 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
 <div class="eyebrow up" id="eyb">// task-specific ai agents</div>
 <h1 class="up d1">Agents that <span class="slot"><span class="slotin"><span>build</span><span>listen</span><span>review</span><span>build</span></span></span></h1>
 <p class="lead up d2">Three AI agents that take the busywork out of the software lifecycle. Forge writes the code. Scribe remembers every meeting. Sentinel guards every pull request.</p>
-<div class="chip up d2"><b>tseile</b> = task-specific execution &amp; intelligence for lifecycle engineering</div>
+<div class="chip up d2"><b>tseile</b> = <span class="w" data-i="0"><b>t</b>ask</span>-<span class="w" data-i="1"><b>s</b>pecific</span> <span class="w" data-i="2"><b>e</b>xecution</span> &amp; <span class="w" data-i="3"><b>i</b>ntelligence</span> for <span class="w" data-i="4"><b>l</b>ifecycle</span> <span class="w" data-i="5"><b>e</b>ngineering</span></div>
 <div class="herobtns up d3"><a class="btn primary" href="#products">meet the agents</a><button class="btn" onclick="openDemo()">book a demo</button></div>
 </div>
 <div class="tw" id="tw"><div class="term hud up d2">
@@ -240,12 +252,12 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
 <div class="tile"><div class="ey">phase 02</div><h3>Review and connect</h3><p>Sentinel reviews pull requests. Integrations with Jira and Linear join the flow.</p></div>
 <div class="tile"><div class="ey">phase 03</div><h3>Scale to enterprise</h3><p>Team admin, single sign-on, audit logs and flexible deployment.</p></div></div></section>
 
-<section id="about" class="sec rv2"><div class="ey" data-decode>// about tseile</div><h2 class="h2">The name is the plan.</h2><div class="acr stg"><div class="ac"><div class="al">T</div><div class="aw">Task</div></div><div class="ac"><div class="al">S</div><div class="aw">Specific</div></div><div class="ac"><div class="al">E</div><div class="aw">Execution</div></div><div class="ac"><div class="al">I</div><div class="aw">Intelligence</div></div><div class="ac"><div class="al">L</div><div class="aw">Lifecycle</div></div><div class="ac"><div class="al">E</div><div class="aw">Engineering</div></div></div>
-<p class="sub" style="margin:0;max-width:780px;font-size:19px"><span style="color:var(--fg)">Task-Specific Execution &amp; Intelligence for Lifecycle Engineering.</span> We build agents that each own one job across the software lifecycle: capturing decisions, writing code and reviewing it. Small, sharp tools that work together.</p></section>
+<section id="about" class="sec rv2"><div class="ey" data-decode>// about tseile</div><h2 class="h2">The name is the plan.</h2><div class="acr stg"><div class="ac" data-i="0"><div class="al">T</div><div class="aw">Task</div></div><div class="ac" data-i="1"><div class="al">S</div><div class="aw">Specific</div></div><div class="ac" data-i="2"><div class="al">E</div><div class="aw">Execution</div></div><div class="ac" data-i="3"><div class="al">I</div><div class="aw">Intelligence</div></div><div class="ac" data-i="4"><div class="al">L</div><div class="aw">Lifecycle</div></div><div class="ac" data-i="5"><div class="al">E</div><div class="aw">Engineering</div></div></div>
+<p class="sub" style="margin:0;max-width:780px;font-size:19px"><span class="fullform"><span class="w" data-i="0"><b>T</b>ask</span>-<span class="w" data-i="1"><b>S</b>pecific</span> <span class="w" data-i="2"><b>E</b>xecution</span> &amp; <span class="w" data-i="3"><b>I</b>ntelligence</span> for <span class="w" data-i="4"><b>L</b>ifecycle</span> <span class="w" data-i="5"><b>E</b>ngineering</span>.</span> We build agents that each own one job across the software lifecycle: capturing decisions, writing code and reviewing it. Small, sharp tools that work together.</p></section>
 
 <section id="contact" class="sec rv2"><div class="cta"><div><h2>Let us build the agent layer for engineering.</h2><p>Investing in developer tools or AI infrastructure, or want early access for your team? We would love to talk.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap;flex:0 1 auto"><button class="btn primary" onclick="openDemo()">book a demo</button><a class="btn" id="mailus" href="#">email us</a></div></div></section>
 </main>
-<footer class="foot"><a class="logo" href="#top">&gt; tseile_</a><span style="max-width:520px;line-height:1.5">Task-Specific Execution &amp; Intelligence for Lifecycle Engineering</span><span>&copy; 2026 Tseile. All rights reserved.</span></footer>
+<footer class="foot"><a class="logo" href="#top">&gt; tseile_</a><span style="max-width:520px;line-height:1.5"><b style="color:var(--g)">T</b>ask-<b style="color:var(--g)">S</b>pecific <b style="color:var(--g)">E</b>xecution &amp; <b style="color:var(--g)">I</b>ntelligence for <b style="color:var(--g)">L</b>ifecycle <b style="color:var(--g)">E</b>ngineering</span><span>&copy; 2026 Tseile. All rights reserved.</span></footer>
 
 <div class="ov" id="pov" hidden><button class="ovbg" onclick="closeAll()" aria-label="Close popup"></button><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="ptitle"><button class="x" onclick="closeAll()" aria-label="Close">&times;</button><div class="ey" id="ptag"></div><h3 id="ptitle"></h3><p class="dp" id="pdesc"></p><div id="pdemo"></div><div class="bul" id="pbul"></div><button class="btn primary" onclick="openDemo()">book a demo</button></div></div>
 <div class="ov" id="dov" hidden><button class="ovbg" onclick="closeAll()" aria-label="Close popup"></button><div class="dlg" role="dialog" aria-modal="true" aria-label="Get early access" style="width:460px"><button class="x" onclick="closeAll()" aria-label="Close">&times;</button>
@@ -336,8 +348,8 @@ addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimati
 
 /* reveal, decode, tilt, magnetic, hero parallax */
 const decode = (el) => { if (reduce || el._d) return; el._d = true; const t = el.textContent, ch = '!<>-_/[]{}=+*^?#'; let i = 0; const iv = setInterval(() => { el.textContent = t.split('').map((c, k) => (k < i || c === ' ') ? c : ch[Math.floor(Math.random() * ch.length)]).join(''); i += Math.max(1, Math.ceil(t.length / 18)); if (i > t.length) { el.textContent = t; clearInterval(iv); } }, 35); };
-const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); en.target.querySelectorAll('[data-decode]').forEach(decode); io.unobserve(en.target); } }), { threshold: 0.12 });
-document.querySelectorAll('.rv2').forEach((el) => io.observe(el));
+const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); if (en.target.classList.contains('stg')) setTimeout(() => en.target.classList.add('done'), 2000); en.target.querySelectorAll('[data-decode]').forEach(decode); io.unobserve(en.target); } }), { threshold: 0.12 });
+document.querySelectorAll('.rv2,.stg').forEach((el) => io.observe(el));
 document.addEventListener('mousemove', (e) => { const t = e.target; if (!t.closest) return; const c = t.closest('.card,.tile'); if (c) { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height; c.style.setProperty('--mx', (x * 100) + '%'); c.style.setProperty('--my', (y * 100) + '%'); c.style.setProperty('--ry', ((x - 0.5) * 6) + 'deg'); c.style.setProperty('--rx', ((0.5 - y) * 6) + 'deg'); } const b = t.closest('.btn'); if (b) { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.16) + 'px'); b.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * 0.26) + 'px'); } });
 document.addEventListener('mouseout', (e) => { const t = e.target; if (!t.closest) return; const c = t.closest('.card,.tile,.btn'); if (c && !c.contains(e.relatedTarget)) ['--rx', '--ry', '--bx', '--by'].forEach((k) => c.style.removeProperty(k)); });
 const hero = $('hero'), tw = $('tw');
@@ -363,6 +375,15 @@ hero.addEventListener('pointerleave', () => { tw.style.setProperty('--hy', '0deg
   addEventListener('scroll', () => { if (scrollY < 200 && act) { act = null; links.forEach((a) => a.classList.remove('on')); if (!hov) pill.style.opacity = '0'; } }, { passive: true });
 })();
 
+/* full form: words light up in sequence, in sync with the T-S-E-I-L-E cards */
+(function () {
+  const all = [...document.querySelectorAll('.w,.ac')]; if (reduce || !all.length) return; let i = 0, hold = false;
+  const apply = (n) => all.forEach((e) => e.classList.toggle('hot', +e.dataset.i === n));
+  const step = () => { if (hold || document.hidden) return; apply(i); i = (i + 1) % 6; };
+  step(); setInterval(step, 1300);
+  document.querySelectorAll('.ac').forEach((c) => c.addEventListener('pointerenter', () => { hold = true; apply(+c.dataset.i); }));
+  const g = document.querySelector('.acr'); if (g) g.addEventListener('pointerleave', () => { hold = false; });
+})();
 /* loader */
 (function () {
   const L = $('loader'); const start = () => { document.body.classList.add('ready'); decode($('eyb')); };
