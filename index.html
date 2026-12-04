@@ -361,29 +361,22 @@ function closeAll() { hideMenu(); hideOverlay($('pov')); hideOverlay($('dov')); 
 function openProduct(id) { const p = P.find((x) => x.id === id); $('ptag').textContent = '// ' + p.tag; $('ptitle').textContent = p.title; $('pdesc').textContent = p.desc; $('pdemo').innerHTML = p.demo; $('pbul').innerHTML = p.bullets.map((b) => '<div><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" stroke="#3dffa2" stroke-width="2" fill="none"/></svg>' + b + '</div>').join(''); showOverlay('pov'); setTimeout(() => playDemo($('pdemo').firstElementChild), 250); }
 function openDemo() { $('dform').hidden = false; $('dsent').hidden = true; showOverlay('dov'); }
 async function submitForm() {
+  function submitForm() {
   const input = $('em');
   const email = input.value.trim();
   if (!email || email.indexOf('@') < 1) { input.focus(); return; }
-  const btn = document.querySelector('#dform .btn');
-  const origText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = 'sending...';
-  try {
-    const res = await fetch(FORMSPREE_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ email, source: 'tseile.com waitlist' })
-    });
-    if (!res.ok) throw new Error('Submission failed');
-    input.value = '';
-    $('dform').hidden = true;
-    $('dsent').hidden = false;
-  } catch (err) {
-    alert('Something went wrong. Please email us at ' + CONTACT_EMAIL);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = origText;
-  }
+
+  fetch(FORMSPREE_URL, {
+    method: 'POST',
+    keepalive: true,
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ email, source: 'tseile.com waitlist' })
+  }).catch(() => {});
+
+  input.value = '';
+  $('dform').hidden = true;
+  $('dsent').hidden = false;
+}
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 $('mailus').href = 'mailto:' + CONTACT_EMAIL;
