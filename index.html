@@ -367,7 +367,6 @@ function submitForm() {
 
   fetch(FORMSPREE_URL, {
     method: 'POST',
-    keepalive: true,
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({ email, source: 'tseile.com waitlist' })
   }).catch(() => {});
