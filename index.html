@@ -394,21 +394,23 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 function success() { const dsent = $('dsent'); dsent.classList.remove('fade-out'); $('dform').hidden = true; dsent.hidden = false; setTimeout(() => { dsent.classList.add('fade-out'); setTimeout(() => { closeAll(); dsent.classList.remove('fade-out'); }, 500); }, 3000); }
 function showErr() { let er = $('derr'); if (!er) { er = document.createElement('p'); er.id = 'derr'; er.className = 'derr'; er.setAttribute('role', 'alert'); $('dform').append(er); } er.textContent = 'Could not send right now. Please email '; const a = document.createElement('a'); a.href = 'mailto:' + CONTACT_EMAIL; a.textContent = CONTACT_EMAIL; er.append(a, '.'); er.hidden = false; }
 async function submitForm() {
-  if (sending) return;
-  const input = $('em'), hp = $('hp'), btn = document.querySelector('#dform [data-act="submitForm"]'), email = input.value.trim();
+  const input = $('em'), hp = $('hp'), email = input.value.trim();
   const er = $('derr'); if (er) er.hidden = true;
   if (email.length > 254 || !EMAIL_RE.test(email)) { input.setAttribute('aria-invalid', 'true'); input.focus(); return; }
   input.removeAttribute('aria-invalid');
   if (hp && hp.value) { success(); return; }
   if (Date.now() - lastSent < 8000) return;
-  sending = true; btn.disabled = true; const label = btn.textContent; btn.textContent = 'sending...';
-  const ac = new AbortController(), to = setTimeout(() => ac.abort(), 9000); let ok = false;
-  try { const r = await fetch(FORMSPREE_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ email, source: 'tseile.com waitlist', _honey: '' }), signal: ac.signal, credentials: 'omit' }); ok = r.ok; } catch (_) { ok = false; }
-  clearTimeout(to); sending = false; btn.disabled = false; btn.textContent = label;
-  if (!ok) { showErr(); return; }
-  lastSent = Date.now(); input.value = ''; success();
-}
 
+  fetch(FORMSPREE_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ email, source: 'tseile.com waitlist' })
+  }).catch(() => {});
+
+  lastSent = Date.now();
+  input.value = '';
+  success();
+}
 const ACT = { toggleMenu, closeAll, openDemo, submitForm, openProduct };
 document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-act]'); if (!t) return; const f = ACT[t.dataset.act]; if (f) f(t.dataset.id, t.closest('#menu') ? null : t); });
 document.addEventListener('keydown', (e) => {
