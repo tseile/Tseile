@@ -86,7 +86,7 @@ h1{font-size:clamp(42px,6.6vw,84px);line-height:1.1;letter-spacing:-.035em;font-
 .mq{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:14px 0;white-space:nowrap;font-family:var(--mono);font-size:15px;color:var(--mut)}
 .mq:hover .mqin{animation-play-state:paused}.mqin{display:inline-flex;gap:40px;animation:marq 30s linear infinite;padding-left:40px}.mqin s{color:var(--g);text-decoration:none}
 /* sections */
-.sec{max-width:1240px;margin:0 auto;padding:clamp(36px,5vw,60px) var(--pad) 0}
+.sec{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,48px) var(--pad) 0}
 .ey{font-family:var(--mono);font-size:14px;color:var(--g)}
 .h2{margin:8px 0 24px;font-size:clamp(30px,4vw,46px);letter-spacing:-.025em;line-height:1.1;font-weight:800}
 .sub{margin:-14px 0 28px;color:var(--mut);font-size:18px;line-height:1.55;max-width:620px}
@@ -207,6 +207,25 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
 .node{flex:0 0 auto;font-size:clamp(11.5px,1.15vw,14px);padding:clamp(9px,.9vw,14px) clamp(10px,1.25vw,20px)}
 .link{flex:1 1 0;min-width:10px;width:auto}
 @media(max-width:940px){.pipe{flex-direction:column;justify-content:flex-start}.node{font-size:14px;padding:12px 20px}.link{flex:0 0 auto;width:2px;height:28px}.link:after{left:0;top:-35%;width:100%;height:35%;animation-name:flowv}}
+
+/* ---- simplified + mobile carousel + loader seam ---- */
+#loader{background:#0a0f0d}#loader.done{background:transparent;transition:none}
+#loader .pane{height:calc(50% + 1px)}
+.swp{display:none}
+.dots{display:none;justify-content:center;gap:8px;margin-top:12px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:#2a3d34;transition:width .45s cubic-bezier(.32,.72,0,1),background .3s}
+.dots button.on{width:26px;background:var(--g)}
+@media(max-width:900px){
+ .hov{display:none}.swp{display:inline}
+ #grid{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 calc(var(--pad) * -1);padding:8px var(--pad) 10px;scroll-padding:0 var(--pad);scrollbar-width:none;overscroll-behavior-x:contain}
+ #grid::-webkit-scrollbar{display:none}
+ #grid .card{flex:0 0 min(84%,400px);scroll-snap-align:start;scroll-snap-stop:always}
+ .dots{display:flex}
+}
+@media(max-width:760px){
+ .term,.hud{display:none!important}
+ #enterprise .tile{padding:18px 20px}#enterprise .tile h3{font-size:18px;margin:6px 0 4px}
+}
 </style>
 </head>
 <body>
@@ -214,13 +233,13 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
 <div class="sp" id="sp"></div>
 <header class="nav" id="nav"><div class="navin">
 <a class="logo" href="#top" aria-label="Tseile home">&gt; tseile_</a>
-<nav class="links" id="links" aria-label="Primary"><span class="pill" id="navpill"></span><a href="#products">products</a><a href="#flow">how it works</a><a href="#roadmap">roadmap</a><a href="#about">about</a><a href="#contact">contact</a></nav>
+<nav class="links" id="links" aria-label="Primary"><span class="pill" id="navpill"></span><a href="#products">products</a><a href="#flow">how it works</a><a href="#about">about</a><a href="#contact">contact</a></nav>
 <button class="mbtn" id="menubtn" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()"><span class="ham" aria-hidden="true"><i></i><i></i></span><span id="mlabel">menu</span></button>
 <div class="menu" id="menu" hidden><div class="mbody" id="mbody"><span class="pill" id="mpill"></span><div class="mcols">
 <div><div class="mlab" data-s>// agents</div><div id="mprods"></div></div>
 <div class="mcol2"><div class="mlab" data-s>// explore</div>
 <a class="mi lk" data-s href="#flow" onclick="closeAll()"><span>how it works</span><i class="arr">&rarr;</i></a>
-<a class="mi lk" data-s href="#roadmap" onclick="closeAll()"><span>roadmap</span><i class="arr">&rarr;</i></a>
+
 <a class="mi lk" data-s href="#about" onclick="closeAll()"><span>about</span><i class="arr">&rarr;</i></a>
 <a class="mi lk" data-s href="#contact" onclick="closeAll()"><span>contact</span><i class="arr">&rarr;</i></a>
 <button class="btn primary mcta" data-s onclick="openDemo()">book a demo</button><div class="mprev" id="mprev" aria-hidden="true"></div></div>
@@ -232,7 +251,7 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
 <div class="heroin"><div>
 <div class="eyebrow up" id="eyb">// task-specific ai agents</div>
 <h1 class="up d1">Agents that <span class="slot"><span class="slotin"><span>build</span><span>listen</span><span>review</span><span>build</span></span></span></h1>
-<p class="lead up d2">Three AI agents that take the busywork out of the software lifecycle. Forge writes the code. Scribe remembers every meeting. Sentinel guards every pull request.</p>
+<p class="lead up d2">Three AI agents for the software lifecycle: Forge writes code, Scribe captures meetings, Sentinel reviews pull requests.</p>
 <div class="herobtns up d3"><a class="btn primary" href="#products">meet the agents</a><button class="btn" onclick="openDemo()">book a demo</button></div>
 </div>
 <div class="tw" id="tw"><div class="term hud up d2">
@@ -251,29 +270,19 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
 </div></div></div></section>
 <div class="mq" aria-hidden="true"><div class="mqin"><span>pull requests</span><s>/</s><span>meeting minutes</span><s>/</s><span>action items</span><s>/</s><span>code review</span><s>/</s><span>tickets</span><s>/</s><span>security checks</span><s>/</s><span>takeaways</span><s>/</s><span>browser agents</span><s>/</s><span>pull requests</span><s>/</s><span>meeting minutes</span><s>/</s><span>action items</span><s>/</s><span>code review</span><s>/</s><span>tickets</span><s>/</s><span>security checks</span><s>/</s><span>takeaways</span><s>/</s><span>browser agents</span><s>/</s></div></div>
 
-<section id="problem" class="sec rv2"><div class="ey" data-decode>// the problem</div><h2 class="h2">Great engineers spend their best hours on everything but engineering.</h2><div class="grid3">
-<div class="tile"><div class="ey">01</div><h3>Decisions evaporate</h3><p>The meeting ends. The notes never get written. Two weeks later, nobody agrees on what was decided.</p></div>
-<div class="tile"><div class="ey">02</div><h3>Actions go nowhere</h3><p>Follow-ups live in someone's head instead of the tracker, so good ideas quietly stall.</p></div>
-<div class="tile"><div class="ey">03</div><h3>Reviews pile up</h3><p>Pull requests wait days for a human with a free hour, and the whole team waits with them.</p></div></div></section>
+<section id="products" class="sec rv2"><div class="ey" data-decode>// the agents</div><h2 class="h2">Meet the agents.</h2><p class="sub"><span class="hov">Each one owns a single job. Hover a card to watch it work.</span><span class="swp">Each one owns a single job. Swipe to watch each work.</span></p><div class="grid3" id="grid"></div></section>
 
-<section id="products" class="sec rv2"><div class="ey" data-decode>// the agents</div><h2 class="h2">Meet the agents.</h2><p class="sub">Each one owns a single job and does it relentlessly. Hover over a card to watch it work.</p><div class="grid3" id="grid"></div></section>
-
-<section id="flow" class="sec rv2"><div class="ey" data-decode>// how it works</div><h2 class="h2">One flow, from conversation to shipped code.</h2><div class="pipe stg"><div class="node">Meeting</div><div class="link"></div><div class="node ag">Scribe</div><div class="link"></div><div class="node">Tickets</div><div class="link"></div><div class="node ag">Forge</div><div class="link"></div><div class="node">Pull request</div><div class="link"></div><div class="node ag">Sentinel</div><div class="link"></div><div class="node">Reviewed code</div></div><p class="sub" style="margin:24px 0 0">Each agent owns one task and hands its result to the next.</p></section>
+<section id="flow" class="sec rv2"><div class="ey" data-decode>// how it works</div><h2 class="h2">One flow, from conversation to shipped code.</h2><div class="pipe stg"><div class="node">Meeting</div><div class="link"></div><div class="node ag">Scribe</div><div class="link"></div><div class="node">Tickets</div><div class="link"></div><div class="node ag">Forge</div><div class="link"></div><div class="node">Pull request</div><div class="link"></div><div class="node ag">Sentinel</div><div class="link"></div><div class="node">Reviewed code</div></div></section>
 
 <section id="enterprise" class="sec rv2"><div class="ey" data-decode>// built for enterprise</div><h2 class="h2">Built for teams that cannot afford surprises.</h2><div class="grid3">
-<div class="tile"><div class="ey">data</div><h3>Your data stays yours</h3><p>Meeting records can be stored locally, so sensitive conversations stay inside your environment.</p></div>
-<div class="tile"><div class="ey">stack</div><h3>Fits the stack you have</h3><p>Built to work with GitHub, Jira, Linear, Zoom and Microsoft Teams.</p></div>
-<div class="tile"><div class="ey">control</div><h3>Controls for teams</h3><p>Single sign-on, roles and audit logs are on our roadmap.</p></div></div></section>
-
-<section id="roadmap" class="sec rv2"><div class="ey" data-decode>// roadmap</div><h2 class="h2">Where we are taking it.</h2><div class="road"></div><div class="grid3">
-<div class="tile"><div class="ey">phase 01</div><h3>Capture and build</h3><p>Scribe turns meetings into minutes and tickets. Forge builds from a prompt inside GitHub.</p></div>
-<div class="tile"><div class="ey">phase 02</div><h3>Review and connect</h3><p>Sentinel reviews pull requests. Integrations with Jira and Linear join the flow.</p></div>
-<div class="tile"><div class="ey">phase 03</div><h3>Scale to enterprise</h3><p>Team admin, single sign-on, audit logs and flexible deployment.</p></div></div></section>
+<div class="tile"><div class="ey">data</div><h3>Your data stays yours</h3><p>Meeting records can stay local, inside your environment.</p></div>
+<div class="tile"><div class="ey">stack</div><h3>Fits the stack you have</h3><p>GitHub, Jira, Linear, Zoom and Teams.</p></div>
+<div class="tile"><div class="ey">control</div><h3>Controls for teams</h3><p>Single sign-on, roles and audit logs are coming.</p></div></div></section>
 
 <section id="about" class="sec rv2"><div class="ey" data-decode>// about tseile</div><h2 class="h2">The name is the plan.</h2><p class="fform" aria-label="Task-Specific Execution and Intelligence for Lifecycle Engineering"><span class="fw" style="--i:0"><b>T</b>ask</span>-<span class="fw" style="--i:1"><b>S</b>pecific</span> <span class="fw" style="--i:2"><b>E</b>xecution</span> &amp; <span class="fw" style="--i:3"><b>I</b>ntelligence</span> for <span class="fw" style="--i:4"><b>L</b>ifecycle</span> <span class="fw" style="--i:5"><b>E</b>ngineering</span></p><span class="fline" aria-hidden="true"></span>
-<p class="sub fdesc">We build agents that each own one job across the software lifecycle: capturing decisions, writing code and reviewing it. Small, sharp tools that work together.</p></section>
+<p class="sub fdesc">Agents that each own one job across the software lifecycle.</p></section>
 
-<section id="contact" class="sec rv2"><div class="cta"><div><h2>Let us build the agent layer for engineering.</h2><p>Investing in developer tools or AI infrastructure, or want early access for your team? We would love to talk.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap;flex:0 1 auto"><button class="btn primary" onclick="openDemo()">book a demo</button><a class="btn" id="mailus" href="#">email us</a></div></div></section>
+<section id="contact" class="sec rv2"><div class="cta"><div><h2>Let us build the agent layer for engineering.</h2><p>Investing, or want early access for your team? Let us talk.</p></div><div style="display:flex;gap:12px;flex-wrap:wrap;flex:0 1 auto"><button class="btn primary" onclick="openDemo()">book a demo</button><a class="btn" id="mailus" href="#">email us</a></div></div></section>
 </main>
 <footer class="foot"><a class="logo" href="#top">&gt; tseile_</a><span>&copy; 2026 Tseile. All rights reserved.</span></footer>
 
@@ -311,7 +320,7 @@ const LOOP = { forge: 7800, scribe: 7400, sentinel: 7200 };
 function playDemo(d) { if (!d || d._on) return; d._on = true; const run = () => { d.className = 'dm play'; d._T = SEQ[d.dataset.k].map(([ms, fn]) => setTimeout(() => fn(d), ms)); d._T.push(setTimeout(() => { if (d._on) { clearInterval(d._iv); run(); } }, LOOP[d.dataset.k])); }; run(); }
 function stopDemo(d) { if (!d) return; d._on = false; (d._T || []).forEach(clearTimeout); clearInterval(d._iv); d.className = 'dm'; const t = d.querySelector('.typ'); if (t) t.textContent = d.dataset.txt; }
 
-$('grid').innerHTML = P.map((p) => '<article class="card" data-id="' + p.id + '" onclick="openProduct(\'' + p.id + '\')">' + p.demo + '<div class="ctag">' + p.tag + '</div><h3>' + p.title + '</h3><p>' + p.line + ' ' + p.short + '</p><button class="more" aria-label="Learn more about ' + p.title + '">learn more <span class="arr">&rarr;</span></button></article>').join('');
+$('grid').innerHTML = P.map((p) => '<article class="card" data-id="' + p.id + '" onclick="openProduct(\'' + p.id + '\')">' + p.demo + '<div class="ctag">' + p.tag + '</div><h3>' + p.title + '</h3><p>' + p.line + '</p><button class="more" aria-label="Learn more about ' + p.title + '">learn more <span class="arr">&rarr;</span></button></article>').join('');
 $('mprods').innerHTML = P.map((p) => '<button class="mi" data-s data-id="' + p.id + '" onclick="openProduct(\'' + p.id + '\')"><span class="ic">' + p.ic.replace('<', '&lt;').replace('>', '&gt;') + '</span><span><b>' + p.title + '</b><small>' + p.line + '</small></span><i class="arr">&rarr;</i></button>').join('');
 const grid = $('grid');
 grid.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const c = e.target.closest('.card'); if (c) playDemo(c.querySelector('.dm')); });
@@ -395,6 +404,17 @@ hero.addEventListener('pointerleave', () => { tw.style.setProperty('--hy', '0deg
 
 /* full form: words light up in sequence, in sync with the T-S-E-I-L-E cards */
 
+
+/* product carousel dots */
+(function () {
+  const g = $('grid'), cards = [...g.children]; if (!cards.length) return;
+  const dots = document.createElement('div'); dots.className = 'dots'; dots.setAttribute('aria-hidden', 'true');
+  dots.innerHTML = cards.map((c, i) => '<button tabindex="-1" data-i="' + i + '"></button>').join(''); g.after(dots);
+  const bs = [...dots.children];
+  const upd = () => { const w = cards[0].getBoundingClientRect().width + 14; const i = Math.max(0, Math.min(cards.length - 1, Math.round(g.scrollLeft / w))); bs.forEach((b, k) => b.classList.toggle('on', k === i)); };
+  g.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  bs.forEach((b) => b.addEventListener('click', () => { const c = cards[+b.dataset.i]; const pad = parseFloat(getComputedStyle(g).paddingLeft) || 0; g.scrollTo({ left: c.getBoundingClientRect().left - g.getBoundingClientRect().left + g.scrollLeft - pad, behavior: 'smooth' }); }));
+})();
 /* loader */
 (function () {
   const L = $('loader'); const start = () => { document.body.classList.add('ready'); decode($('eyb')); };
