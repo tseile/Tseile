@@ -221,6 +221,14 @@ html{scrollbar-width:thin;scrollbar-color:#2a3d34 var(--bg)}
  .term,.hud{display:none!important}
  #enterprise .tile{padding:18px 20px}#enterprise .tile h3{font-size:18px;margin:6px 0 4px}
 }
+ #dsent {
+  transition: opacity 0.5s ease;
+  opacity: 1;
+}
+#dsent.fade-out {
+  opacity: 0;
+}
+
 </style>
 </head>
 <body>
@@ -372,9 +380,20 @@ function submitForm() {
   }).catch(() => {});
 
   input.value = '';
+  const dsent = $('dsent');
+  dsent.classList.remove('fade-out');
   $('dform').hidden = true;
-  $('dsent').hidden = false;
+  dsent.hidden = false;
+
+  setTimeout(() => {
+    dsent.classList.add('fade-out');
+    setTimeout(() => {
+      closeAll();
+      dsent.classList.remove('fade-out');
+    }, 500);
+  }, 3000);
 }
+
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 $('mailus').href = 'mailto:' + CONTACT_EMAIL;
 
